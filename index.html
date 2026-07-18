@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PetroLogis — Dashboard de suivi logistique</title>
+  <meta name="description" content="Système d'information de suivi des demandes de matériel, commandes, livraisons et réceptions — PetroLogis Services." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="dashboard-entry-pending" data-palette="#3987e5,#199e70,#c98500,#008300,#d95926">
+
+  <!-- ══════════ PRELOADER ══════════ -->
+  <div class="loader" id="loader" role="dialog" aria-modal="true" aria-labelledby="loaderLogo">
+    <div class="loader__cols">
+      <span class="loader__col"></span><span class="loader__col"></span><span class="loader__col"></span><span class="loader__col"></span><span class="loader__col"></span>
+    </div>
+    <div class="loader__inner">
+      <div class="loader__logo" id="loaderLogo">PETROLOGIS</div>
+      <div class="loader__sub">Système d'information logistique</div>
+      <div class="loader__meter">
+        <div class="loader__bar"><span id="loaderBar"></span></div>
+        <div class="loader__count" id="loaderCount">0%</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ PROGRESS BAR ══════════ -->
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <!-- ══════════ TOPBAR ══════════ -->
+  <header class="topbar" id="topbar">
+    <a class="topbar__brand" href="#" data-goto="0">
+      <span class="topbar__mark" aria-hidden="true">
+        <img src="assets/image2.png" alt="" />
+      </span>
+      <span>PETRO<b>LOGIS</b></span>
+    </a>
+    <nav class="topbar__nav" aria-label="Sections">
+      <button data-goto="1">Vue d'ensemble</button>
+      <button data-goto="2">Analytique</button>
+      <button data-goto="3">Suivi</button>
+      <button data-goto="4">Actions</button>
+    </nav>
+    <a class="btn btn--primary btn--sm" href="https://petro-chat.vercel.app">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+      Chatbot
+    </a>
+  </header>
+
+  <!-- ══════════ NAV DOTS ══════════ -->
+  <nav class="dots" id="dots" aria-label="Navigation rapide">
+    <button class="dot is-active" data-goto="0"><i></i><span>Accueil</span></button>
+    <button class="dot" data-goto="1"><i></i><span>Vue d'ensemble</span></button>
+    <button class="dot" data-goto="2"><i></i><span>Analytique</span></button>
+    <button class="dot" data-goto="3"><i></i><span>Suivi</span></button>
+    <button class="dot" data-goto="4"><i></i><span>Actions</span></button>
+  </nav>
+<div class="container">
+  <div class="cube"><div class="cube__inner"></div></div>
+  <div class="cube"><div class="cube__inner"></div></div>
+  <div class="cube"><div class="cube__inner"></div></div>
+</div>
+
+<style>
+  .container {
+    --uib-size: 45px;
+    --uib-color: black;
+    --uib-speed: 1.75s;
+    display: flex;
+    align-items: flex-end;
+    padding-bottom: 20%;
+    justify-content: space-between;
+    width: var(--uib-size);
+    height: calc(var(--uib-size) * 0.6);
+  }
+  
+  .cube {
+    flex-shrink: 0;
+    width: calc(var(--uib-size) * 0.2);
+    height: calc(var(--uib-size) * 0.2);
+    animation: jump var(--uib-speed) ease-in-out infinite;
+  }
+  
+  .cube__inner {
+    display: block;
+    height: 100%;
+    width: 100%;
+    border-radius: 25%;
+    background-color: var(--uib-color);
+    transform-origin: center bottom;
+    animation: morph var(--uib-speed) ease-in-out infinite;
+    transition: background-color 0.3s ease;
+  }
+  
+  .cube:nth-child(2) {
+    animation-delay: calc(var(--uib-speed) * -0.36);
+  
+    .cube__inner {
+      animation-delay: calc(var(--uib-speed) * -0.36);
+    }
+  }
+  .cube:nth-child(3) {
+    animation-delay: calc(var(--uib-speed) * -0.2);
+  
+    .cube__inner {
+      animation-delay: calc(var(--uib-speed) * -0.2);
+    }
+  }
+  
+  @keyframes jump {
+    0% {
+      transform: translateY(0px);
+    }
+  
+    30% {
+      transform: translateY(0px);
+      animation-timing-function: ease-out;
+    }
+  
+    50% {
+      transform: translateY(-200%);
+      animation-timing-function: ease-in;
+    }
+  
+    75% {
+      transform: translateY(0px);
+      animation-timing-function: ease-in;
+    }
+  }
+  
+  @keyframes morph {
+    0% {
+      transform: scaleY(1);
+    }
+  
+    10% {
+      transform: scaleY(1);
+    }
+  
+    20%,
+    25% {
+      transform: scaleY(0.6) scaleX(1.3);
+      animation-timing-function: ease-in-out;
+    }
+  
+    30% {
+      transform: scaleY(1.15) scaleX(0.9);
+      animation-timing-function: ease-in-out;
+    }
+  
+    40% {
+      transform: scaleY(1);
+    }
+  
+    70%,
+    85%,
+    100% {
+      transform: scaleY(1);
+    }
+  
+    75% {
+      transform: scaleY(0.8) scaleX(1.2);
+    }
+  }
+</style>
+
+  <!-- ══════════ ACCUEIL · RIDEAU D'ENTRÉE ══════════ -->
+  <div class="dashboard-home dashboard-home--waiting" id="dashboardHome" inert aria-hidden="true">
+
+  <!-- ══════════ FOND IMAGE GLOBAL ══════════ -->
+  <div class="image-bg" aria-hidden="true">
+    <div class="image-bg__overlay"></div>
+    <div class="image-bg__grain"></div>
+  </div>
+
+  <!-- ══════════ HERO ══════════ -->
+  <section class="hero" id="hero">
+    <div class="hero__content">
+      <p class="hero__eyebrow">PetroLogis Services — depuis 2012</p>
+      <h1 class="hero__title">
+        Votre passerelle vers la<br/>
+        <em>logistique pétrolière</em> intelligente
+      </h1>
+      <p class="hero__desc">Suivi en temps réel des demandes de matériel, validations, commandes,<br/>livraisons et réceptions — pour vos cinq services.</p>
+      <div class="hero__cta"><span>
+        <button class="btn btn--primary" data-goto="1">
+          Explorer le dashboard
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+        <a class="btn btn--ghost" href="https://petro-chat.vercel.app">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+          Interroger le chatbot
+        </a>
+      </span></div>
+    </div>
+  </section>
+
+  </div>
+
+  <!-- Espace de scroll pour le scrub vidéo (le hero est épinglé) -->
+  <div class="hero-spacer" aria-hidden="true"></div>
+
+  <!-- ══════════ SECTIONS HORIZONTALES ══════════ -->
+  <div class="h-wrap" id="hWrap">
+    <div class="h-track" id="hTrack">
+
+      <!-- ── PANEL 1 · KPI ── -->
+      <section class="panel" id="panel-kpi">
+        <span class="panel__ghost" aria-hidden="true">01</span>
+        <div class="panel__inner">
+          <header class="panel__head" data-animate>
+            <p class="panel__label">01 — Indicateurs clés</p>
+            <h2 class="panel__title">Vue d'ensemble</h2>
+            <p class="panel__sub">La situation générale de la chaîne d'approvisionnement, en un coup d'œil.</p>
+          </header>
+          <div class="kpi-grid">
+            <article class="kpi kpi--wide" data-animate>
+              <div class="kpi__icon kpi__icon--blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H9a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1Z"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6"/><path d="M9 16h6"/></svg>
+              </div>
+              <div class="kpi__body">
+                <p class="kpi__label">Nombre total de demandes</p>
+                <p class="kpi__value" data-value="248">0</p>
+                <p class="kpi__hint"><span class="delta delta--up">+12%</span> vs mois dernier</p>
+              </div>
+              <svg class="kpi__spark" viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 L17 26 L34 27 L51 20 L68 22 L85 12 L102 14 L120 5" fill="none" stroke="#3987e5" stroke-width="2"/></svg>
+            </article>
+            <article class="kpi" data-animate>
+              <div class="kpi__icon kpi__icon--amber">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div class="kpi__body">
+                <p class="kpi__label">Demandes en attente</p>
+                <p class="kpi__value" data-value="32">0</p>
+                <p class="kpi__hint">à valider par la direction</p>
+              </div>
+            </article>
+            <article class="kpi" data-animate>
+              <div class="kpi__icon kpi__icon--green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></svg>
+              </div>
+              <div class="kpi__body">
+                <p class="kpi__label">Demandes validées</p>
+                <p class="kpi__value" data-value="176">0</p>
+                <p class="kpi__hint"><span class="delta delta--up">71%</span> du total</p>
+              </div>
+            </article>
+            <article class="kpi" data-animate>
+              <div class="kpi__icon kpi__icon--red">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+              </div>
+              <div class="kpi__body">
+                <p class="kpi__label">Demandes rejetées</p>
+                <p class="kpi__value" data-value="18">0</p>
+                <p class="kpi__hint"><span class="delta delta--down">-3</span> vs mois dernier</p>
+              </div>
+            </article>
+            <article class="kpi" data-animate>
+              <div class="kpi__icon kpi__icon--blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 21a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/><path d="M18.5 21a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62L18.3 9.38a1 1 0 0 0-.78-.38H14"/><path d="M2 8v9a1 1 0 0 0 1 1h2"/><path d="M14 18V6a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v2"/></svg>
+              </div>
+              <div class="kpi__body">
+                <p class="kpi__label">Commandes en cours</p>
+                <p class="kpi__value" data-value="37">0</p>
+                <p class="kpi__hint">auprès de 5 fournisseurs</p>
+              </div>
+            </article>
+            <article class="kpi" data-animate>
+              <div class="kpi__icon kpi__icon--green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16h6v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 7H16"/><path d="M2 7h14v9"/><path d="M9 20a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z"/><path d="M19 20a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z"/><path d="m2 13 3 3 5-5"/></svg>
+              </div>
+              <div class="kpi__body">
+                <p class="kpi__label">Livraisons effectuées</p>
+                <p class="kpi__value" data-value="121">0</p>
+                <p class="kpi__hint">depuis janvier 2026</p>
+              </div>
+            </article>
+            <article class="kpi" data-animate>
+              <div class="kpi__icon kpi__icon--amber">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+              </div>
+              <div class="kpi__body">
+                <p class="kpi__label">Réceptions avec réserve</p>
+                <p class="kpi__value" data-value="9">0</p>
+                <p class="kpi__hint">anomalies à traiter</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── PANEL 2 · GRAPHIQUES ── -->
+      <section class="panel" id="panel-charts">
+        <span class="panel__ghost" aria-hidden="true">02</span>
+        <div class="panel__inner">
+          <header class="panel__head" data-animate>
+            <p class="panel__label">02 — Analytique</p>
+            <h2 class="panel__title">Graphiques</h2>
+            <p class="panel__sub">Répartition des demandes et des commandes sur le premier semestre 2026.</p>
+          </header>
+          <div class="chart-grid">
+            <article class="card chart-card" data-animate>
+              <h3>Demandes par service</h3>
+              <div class="chart-box"><canvas id="chartServices" role="img" aria-label="Diagramme en barres : Production 72, Maintenance 58, Logistique 47, HSE 39, Administration 32 demandes."></canvas></div>
+            </article>
+            <article class="card chart-card" data-animate>
+              <h3>Demandes par statut</h3>
+              <div class="chart-box chart-box--donut">
+                <canvas id="chartStatuts" role="img" aria-label="Anneau : Validées 176, En attente 32, En cours 22, Rejetées 18."></canvas>
+                <div class="donut-center"><strong>248</strong><span>demandes</span></div>
+              </div>
+            </article>
+            <article class="card chart-card" data-animate>
+              <h3>Commandes par fournisseur</h3>
+              <div class="chart-box"><canvas id="chartFournisseurs" role="img" aria-label="Barres horizontales : SahelPetro 34, TechnoForage 28, Africa Drilling 22, Mauritanie Oil 17, GlobalPipe 11 commandes."></canvas></div>
+            </article>
+            <article class="card chart-card" data-animate>
+              <h3>Évolution des demandes par mois</h3>
+              <div class="chart-box"><canvas id="chartEvolution" role="img" aria-label="Courbes janvier à juin 2026 : demandes émises de 28 à 54, demandes validées de 21 à 41."></canvas></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── PANEL 3 · TABLEAUX ── -->
+      <section class="panel panel--wide" id="panel-tables">
+        <span class="panel__ghost" aria-hidden="true">03</span>
+        <div class="panel__inner">
+          <header class="panel__head" data-animate>
+            <p class="panel__label">03 — Suivi opérationnel</p>
+            <h2 class="panel__title">Tableaux de suivi</h2>
+          </header>
+
+          <div class="filters card" data-animate>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon filters__icon"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+            <label>Service
+              <select id="fService"><option value="">Tous</option><option>Production</option><option>Maintenance</option><option>Logistique</option><option>HSE</option><option>Administration</option></select>
+            </label>
+            <label>Statut
+              <select id="fStatut"><option value="">Tous</option><option>En attente</option><option>Validée</option><option>En cours</option><option>Rejetée</option></select>
+            </label>
+            <label>Période
+              <select id="fPeriode"><option value="">6 derniers mois</option><option value="07">Juillet 2026</option><option value="06">Juin 2026</option><option value="05">Mai 2026</option></select>
+            </label>
+            <label>Fournisseur
+              <select id="fFournisseur"><option value="">Tous</option><option>SahelPetro Équipements</option><option>TechnoForage SA</option><option>Africa Drilling Supply</option><option>Mauritanie Oil Services</option><option>GlobalPipe Industries</option></select>
+            </label>
+            <button class="filters__reset" id="fReset">Réinitialiser</button>
+          </div>
+
+          <div class="tabs" data-animate role="tablist" aria-label="Tableaux de suivi">
+            <button class="tab is-active" role="tab" aria-selected="true" data-tab="demandes">Dernières demandes</button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="commandes">Commandes non livrées</button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="livraisons">Livraisons récentes</button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="anomalies">Réceptions avec anomalies</button>
+          </div>
+
+          <div class="card table-card" data-animate>
+            <div class="table-scroll">
+
+              <table class="table is-active" id="t-demandes">
+                <thead><tr><th>Référence</th><th>Service</th><th>Matériel demandé</th><th>Date</th><th>Statut</th></tr></thead>
+                <tbody>
+                  <tr data-service="Production" data-statut="En attente" data-mois="07"><td>DM-2026-0248</td><td>Production</td><td>Vannes haute pression ×12</td><td>15/07/2026</td><td><span class="pill pill--amber">En attente</span></td></tr>
+                  <tr data-service="Maintenance" data-statut="Validée" data-mois="07"><td>DM-2026-0247</td><td>Maintenance</td><td>Kits joints d'étanchéité ×30</td><td>14/07/2026</td><td><span class="pill pill--green">Validée</span></td></tr>
+                  <tr data-service="HSE" data-statut="Validée" data-mois="07"><td>DM-2026-0246</td><td>HSE</td><td>Détecteurs de gaz portables ×8</td><td>14/07/2026</td><td><span class="pill pill--green">Validée</span></td></tr>
+                  <tr data-service="Logistique" data-statut="En cours" data-mois="07"><td>DM-2026-0245</td><td>Logistique</td><td>Palettes renforcées ×60</td><td>13/07/2026</td><td><span class="pill pill--blue">En cours</span></td></tr>
+                  <tr data-service="Administration" data-statut="Rejetée" data-mois="07"><td>DM-2026-0244</td><td>Administration</td><td>Serveurs de stockage ×2</td><td>12/07/2026</td><td><span class="pill pill--red">Rejetée</span></td></tr>
+                  <tr data-service="Production" data-statut="Validée" data-mois="06"><td>DM-2026-0243</td><td>Production</td><td>Tubes de forage API ×40</td><td>28/06/2026</td><td><span class="pill pill--green">Validée</span></td></tr>
+                  <tr data-service="Maintenance" data-statut="En attente" data-mois="06"><td>DM-2026-0242</td><td>Maintenance</td><td>Pompes centrifuges ×3</td><td>25/06/2026</td><td><span class="pill pill--amber">En attente</span></td></tr>
+                  <tr class="table-empty"><td colspan="5">Aucune demande ne correspond aux filtres sélectionnés.</td></tr>
+                </tbody>
+              </table>
+
+              <table class="table" id="t-commandes">
+                <thead><tr><th>Commande</th><th>Fournisseur</th><th>Montant</th><th>Livraison prévue</th><th>Statut</th></tr></thead>
+                <tbody>
+                  <tr data-fournisseur="SahelPetro Équipements" data-mois="07"><td>CMD-2026-0087</td><td>SahelPetro Équipements</td><td>18 450 000 FCFA</td><td>24/07/2026</td><td><span class="pill pill--blue">Expédiée</span></td></tr>
+                  <tr data-fournisseur="TechnoForage SA" data-mois="07"><td>CMD-2026-0086</td><td>TechnoForage SA</td><td>9 780 000 FCFA</td><td>29/07/2026</td><td><span class="pill pill--amber">En production</span></td></tr>
+                  <tr data-fournisseur="Africa Drilling Supply" data-mois="08"><td>CMD-2026-0085</td><td>Africa Drilling Supply</td><td>26 300 000 FCFA</td><td>05/08/2026</td><td><span class="pill pill--amber">En production</span></td></tr>
+                  <tr data-fournisseur="Mauritanie Oil Services" data-mois="07"><td>CMD-2026-0084</td><td>Mauritanie Oil Services</td><td>4 120 000 FCFA</td><td>21/07/2026</td><td><span class="pill pill--blue">En douane</span></td></tr>
+                  <tr data-fournisseur="GlobalPipe Industries" data-mois="08"><td>CMD-2026-0083</td><td>GlobalPipe Industries</td><td>12 940 000 FCFA</td><td>11/08/2026</td><td><span class="pill pill--amber">En production</span></td></tr>
+                  <tr class="table-empty"><td colspan="5">Aucune commande ne correspond aux filtres sélectionnés.</td></tr>
+                </tbody>
+              </table>
+
+              <table class="table" id="t-livraisons">
+                <thead><tr><th>Livraison</th><th>Commande</th><th>Fournisseur</th><th>Date</th><th>Réception</th></tr></thead>
+                <tbody>
+                  <tr data-fournisseur="SahelPetro Équipements" data-mois="07"><td>LIV-2026-0141</td><td>CMD-2026-0079</td><td>SahelPetro Équipements</td><td>15/07/2026</td><td><span class="pill pill--green">Conforme</span></td></tr>
+                  <tr data-fournisseur="TechnoForage SA" data-mois="07"><td>LIV-2026-0140</td><td>CMD-2026-0077</td><td>TechnoForage SA</td><td>12/07/2026</td><td><span class="pill pill--amber">Avec réserve</span></td></tr>
+                  <tr data-fournisseur="Africa Drilling Supply" data-mois="07"><td>LIV-2026-0139</td><td>CMD-2026-0075</td><td>Africa Drilling Supply</td><td>08/07/2026</td><td><span class="pill pill--green">Conforme</span></td></tr>
+                  <tr data-fournisseur="GlobalPipe Industries" data-mois="06"><td>LIV-2026-0138</td><td>CMD-2026-0071</td><td>GlobalPipe Industries</td><td>30/06/2026</td><td><span class="pill pill--green">Conforme</span></td></tr>
+                  <tr data-fournisseur="Mauritanie Oil Services" data-mois="06"><td>LIV-2026-0137</td><td>CMD-2026-0070</td><td>Mauritanie Oil Services</td><td>27/06/2026</td><td><span class="pill pill--amber">Avec réserve</span></td></tr>
+                  <tr class="table-empty"><td colspan="5">Aucune livraison ne correspond aux filtres sélectionnés.</td></tr>
+                </tbody>
+              </table>
+
+              <table class="table" id="t-anomalies">
+                <thead><tr><th>Réception</th><th>Matériel</th><th>Anomalie constatée</th><th>Gravité</th><th>Action en cours</th></tr></thead>
+                <tbody>
+                  <tr data-fournisseur="TechnoForage SA" data-mois="07"><td>REC-2026-0112</td><td>Pompes centrifuges</td><td>2 unités endommagées au transport</td><td><span class="pill pill--red">Élevée</span></td><td>Retour fournisseur</td></tr>
+                  <tr data-fournisseur="Mauritanie Oil Services" data-mois="06"><td>REC-2026-0108</td><td>Câbles blindés 400m</td><td>Longueur non conforme (−15 m)</td><td><span class="pill pill--amber">Moyenne</span></td><td>Avoir demandé</td></tr>
+                  <tr data-fournisseur="SahelPetro Équipements" data-mois="06"><td>REC-2026-0104</td><td>Vannes haute pression</td><td>Certificats d'essai manquants</td><td><span class="pill pill--amber">Moyenne</span></td><td>Documents réclamés</td></tr>
+                  <tr data-fournisseur="GlobalPipe Industries" data-mois="05"><td>REC-2026-0097</td><td>Tubes acier 6"</td><td>Traces de corrosion sur 4 tubes</td><td><span class="pill pill--red">Élevée</span></td><td>Expertise qualité</td></tr>
+                  <tr class="table-empty"><td colspan="5">Aucune anomalie ne correspond aux filtres sélectionnés.</td></tr>
+                </tbody>
+              </table>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── PANEL 4 · ACTIONS ── -->
+      <section class="panel" id="panel-actions">
+        <span class="panel__ghost" aria-hidden="true">04</span>
+        <div class="panel__inner">
+          <header class="panel__head" data-animate>
+            <p class="panel__label">04 — Accès rapide</p>
+            <h2 class="panel__title">Passez à l'action</h2>
+          </header>
+          <div class="action-grid">
+            <a class="card action" href="#" data-animate>
+              <div class="action__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
+              </div>
+              <h3>Nouvelle demande</h3>
+              <p>Créer une demande de matériel pour votre service.</p>
+              <span class="action__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+            </a>
+            <a class="card action" href="#" data-animate>
+              <div class="action__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              </div>
+              <h3>Voir les commandes</h3>
+              <p>Suivre l'état des commandes auprès des fournisseurs.</p>
+              <span class="action__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+            </a>
+            <a class="card action" href="#" data-animate>
+              <div class="action__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16h6v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 7H16"/><path d="M2 7h14v9"/><path d="M9 20a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z"/><path d="M19 20a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z"/></svg>
+              </div>
+              <h3>Voir les livraisons</h3>
+              <p>Consulter les livraisons et planifier les réceptions.</p>
+              <span class="action__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+            </a>
+            <a class="card action action--chatbot" href="https://petro-chat.vercel.app" data-animate>
+              <div class="action__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+              </div>
+              <h3>Ouvrir le chatbot</h3>
+              <p>Posez vos questions en langage naturel — connecté à n8n et à la base de données.</p>
+              <span class="action__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+            </a>
+          </div>
+          <footer class="panel__footer" data-animate>
+            <p>PETRO<b>LOGIS</b> Services — Projet ACSI · TC2 · 2026</p>
+            <p class="panel__footer-muted">Données simulées à des fins de démonstration.</p>
+          </footer>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- ══════════ CHATBOT FLOTTANT ══════════ -->
+  <a class="chatbot-fab" href="https://petro-chat.vercel.app" aria-label="Ouvrir le chatbot">
+    <span class="chatbot-fab__ring" aria-hidden="true"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8 12h.01"/><path d="M12 12h.01"/><path d="M16 12h.01"/></svg>
+  </a>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
